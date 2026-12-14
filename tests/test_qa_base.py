@@ -31,7 +31,7 @@ def test_qa_prompt_template() -> None:
     keys = ["question"]
 
     prompt = QaPromptTemplate(
-        template=template, keys=keys, type_=PromptTypes.QUESTION, labels=["fact_single"]
+        template=template, keys=keys, type=PromptTypes.QUESTION, labels=["fact_single"]
     )
     assert prompt.template == template
     assert prompt.keys == keys
@@ -39,4 +39,4 @@ def test_qa_prompt_template() -> None:
 
     keys = ["question", "answer"]
     with pytest.raises(ValueError, match="key answer not found in template"):
-        QaPromptTemplate(template=template, keys=keys, type_="question")
+        QaPromptTemplate(template=template, keys=keys, type="question")
