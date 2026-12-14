@@ -61,7 +61,10 @@ class PassageSampler:
         )
 
         num_exported_passages: int = 0
-        if len(passages) >= self.options.max_passages:
+        if (
+            self.options.max_passages is not None
+            and len(passages) >= self.options.max_passages
+        ):
             end_time = time.time()
         else:
             qa_chunks: list[QaChunk] = []
@@ -89,7 +92,11 @@ class PassageSampler:
                     f"Got {len(qa_chunks)} chunks from {doc_id} after filtering."
                 )
 
-            num_extra_passages = self.options.max_passages - len(passages)
+            num_extra_passages = (
+                self.options.max_passages - len(passages)
+                if self.options.max_passages is not None
+                else len(qa_chunks)
+            )
             if len(qa_chunks) > num_extra_passages:
                 random.seed(self.options.seed)
                 sample_passages = random.sample(qa_chunks, num_extra_passages)
