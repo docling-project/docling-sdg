@@ -78,7 +78,7 @@ def sample_question_prompt() -> QaPromptTemplate:
             "existing_questions_str",
             "additional_instructions_str",
         ],
-        type_=PromptTypes.QUESTION,
+        type=PromptTypes.QUESTION,
         labels=["fact_single"],
     )
 
@@ -555,13 +555,13 @@ class TestUtilityFunctions:
                 QaPromptTemplate(
                     template="test template {context_str}",
                     keys=["context_str"],
-                    type_=PromptTypes.QUESTION,
+                    type=PromptTypes.QUESTION,
                     labels=["fact_single"],
                 ),
                 QaPromptTemplate(
                     template="test template 2 {context_str}",
                     keys=["context_str"],
-                    type_=PromptTypes.QUESTION,
+                    type=PromptTypes.QUESTION,
                     labels=["fact_single"],
                 ),
             ]

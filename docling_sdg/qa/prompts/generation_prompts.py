@@ -2,7 +2,7 @@
 
 from enum import Enum
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, model_validator
 from typing_extensions import Self
 
 from docling_core.types.nlp.qa_labels import QAInformationLabel
@@ -142,12 +142,12 @@ class PromptTypes(str, Enum):
 class QaPromptTemplate(BaseModel):
     """Prompt template for Q&A generation."""
 
-    model_config = ConfigDict(populate_by_name=True, use_enum_values=True)
+    model_config = ConfigDict(use_enum_values=True)
 
     template: str
     keys: list[str] = []
     labels: list[QAInformationLabel] = []
-    type_: PromptTypes = Field(alias="type")
+    type: PromptTypes
 
     @model_validator(mode="after")
     def check_keys_in_template(self) -> Self:
@@ -163,43 +163,43 @@ default_combined_question_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_COMBINED_QUESTION_PROMPT,
     keys=["context_str"],
     labels=["fact_single", "summary", "reasoning"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 default_fact_single_question_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_FACT_SINGLE_QUESTION_PROMPT,
     keys=["context_str"],
     labels=["fact_single"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 default_fact_single_answer_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_FACT_SINGLE_ANSWER_PROMPT,
     keys=["context_str", "question_str"],
     labels=["fact_single"],
-    type_=PromptTypes.ANSWER,
+    type=PromptTypes.ANSWER,
 )
 default_summary_question_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_SUMMARY_QUESTION_PROMPT,
     keys=["context_str"],
     labels=["summary"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 default_summary_answer_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_SUMMARY_ANSWER_PROMPT,
     keys=["context_str", "question_str"],
     labels=["summary"],
-    type_=PromptTypes.ANSWER,
+    type=PromptTypes.ANSWER,
 )
 default_reasoning_question_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_REASONING_QUESTION_PROMPT,
     keys=["context_str"],
     labels=["reasoning"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 default_reasoning_answer_qa_prompt: QaPromptTemplate = QaPromptTemplate(
     template=DEFAULT_REASONING_ANSWER_PROMPT,
     keys=["context_str", "question_str"],
     labels=["reasoning"],
-    type_=PromptTypes.ANSWER,
+    type=PromptTypes.ANSWER,
 )
 
 default_prompt_templates: list[QaPromptTemplate] = [
@@ -299,7 +299,7 @@ default_conceptual_fact_single_question_prompt: QaPromptTemplate = QaPromptTempl
         "user_profile_str",
     ],
     labels=["fact_single"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 
 default_conceptual_summary_question_prompt: QaPromptTemplate = QaPromptTemplate(
@@ -312,7 +312,7 @@ default_conceptual_summary_question_prompt: QaPromptTemplate = QaPromptTemplate(
         "user_profile_str",
     ],
     labels=["summary"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 
 default_conceptual_reasoning_question_prompt: QaPromptTemplate = QaPromptTemplate(
@@ -325,7 +325,7 @@ default_conceptual_reasoning_question_prompt: QaPromptTemplate = QaPromptTemplat
         "user_profile_str",
     ],
     labels=["reasoning"],
-    type_=PromptTypes.QUESTION,
+    type=PromptTypes.QUESTION,
 )
 
 default_conceptual_question_generation_prompt_templates: list[QaPromptTemplate] = [

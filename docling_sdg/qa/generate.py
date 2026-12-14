@@ -62,7 +62,7 @@ class Generator:
             )
             return (None, None)
         if prompt_type.value not in [
-            prt.type_
+            prt.type
             for prt in self.options.prompts
             if set(prt.labels) == set(question_types)
         ]:
@@ -74,7 +74,7 @@ class Generator:
         template = [
             prt.template
             for prt in self.options.prompts
-            if (set(prt.labels) == set(question_types) and prt.type_ == prompt_type)
+            if (set(prt.labels) == set(question_types) and prt.type == prompt_type)
         ][0]
         prompt_template = PromptTemplate(template=template)
         prompt = format_string(prompt_template.template, **key_dict).strip()
