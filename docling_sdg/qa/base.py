@@ -61,8 +61,12 @@ class SampleOptions(BaseModel):
         le=512,
         description="Only consider passages with at least this number of tokens.",
     )
-    max_passages: int = Field(
-        default=50, gt=0, description="Maximum number of passages to sample."
+    max_passages: Optional[int] = Field(
+        default=50,
+        gt=0,
+        description=(
+            "Maximum number of passages to sample. If None, all passages are sampled."
+        ),
     )
     doc_items: Optional[list[DocItemLabel]] = Field(
         default=[DocItemLabel.TEXT, DocItemLabel.PARAGRAPH],

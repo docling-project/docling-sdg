@@ -8,6 +8,7 @@ from docling_sdg.qa.base import (
     LlmOptions,
     LlmProvider,
     QaPromptTemplate,
+    SampleOptions,
 )
 from docling_sdg.qa.prompts.generation_prompts import PromptTypes
 from docling_sdg.qa.utils import initialize_llm
@@ -40,3 +41,12 @@ def test_qa_prompt_template() -> None:
     keys = ["question", "answer"]
     with pytest.raises(ValueError, match="key answer not found in template"):
         QaPromptTemplate(template=template, keys=keys, type_="question")
+
+
+def test_sample_options_unlimited_passages() -> None:
+    """None means no limit, not zero passages."""
+    assert SampleOptions().max_passages == 50
+    assert SampleOptions(max_passages=None).max_passages is None
+
+    with pytest.raises(ValueError):
+        SampleOptions(max_passages=0)
